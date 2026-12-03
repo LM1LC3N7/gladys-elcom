@@ -4,12 +4,15 @@
 // twice sees it move).
 // -----------------------------------------------------------------------------
 
+import { readFileSync } from 'node:fs';
 import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
 import { ElcomApp } from '../../src/app.js';
 import { ELCOM_CUBE, ELCOM_NS, MUNICIPALITY_NS } from '../../src/constants.js';
 import { registerHandlers } from '../../src/handlers.js';
 import { createMemoryStore } from '../../src/store.js';
 import { createFakeClock } from './fakeTimers.js';
+
+const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
 
 export const SECOND = 1000;
 export const MINUTE = 60 * SECOND;
@@ -207,7 +210,7 @@ export async function setup({
       lines.push(`${level} ${args.map(String).join(' ')}`);
   const app = new ElcomApp({
     gladys,
-    version: '0.1.0',
+    version: pkg.version,
     logger: { debug: log('debug'), info: log('info'), warn: log('warn'), error: log('error') },
     now: wall ?? (() => start + fake.clock.now),
     monotonic: () => (fake.clock.now += 0.001),

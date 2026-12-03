@@ -6,6 +6,7 @@
 // Everything is stopped in t.after, so a failure never leaves a timer alive.
 // -----------------------------------------------------------------------------
 
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -13,6 +14,8 @@ import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
 import { ElcomApp } from '../src/app.js';
 import { createMemoryStore } from '../src/store.js';
 import { JUNE, contract, operatorRows, results } from './helpers/world.js';
+
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 const DAY = 24 * 3600_000;
 const SPEED = 200_000;
@@ -65,7 +68,7 @@ test('real clock: contracts read every day, the tariff asked once, timers bounde
   const quiet = () => {};
   const app = new ElcomApp({
     gladys,
-    version: '0.1.0',
+    version: pkg.version,
     now: () => JUNE + (performance.now() - t0) * SPEED,
     monotonic: () => performance.now() * SPEED,
     timers,

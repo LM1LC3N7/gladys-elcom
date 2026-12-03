@@ -4,6 +4,7 @@
 // and time, and queries that only ever hold checked values.
 // -----------------------------------------------------------------------------
 
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -16,6 +17,8 @@ import {
 } from '../src/lindas.js';
 import { createFakeClock } from './helpers/fakeTimers.js';
 import { binding, results } from './helpers/world.js';
+
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 const ok = (body, headers = {}) =>
   new Response(typeof body === 'string' ? body : JSON.stringify(body), {
@@ -40,7 +43,7 @@ test('a request: POST form, our User-Agent, SPARQL JSON asked, no redirect follo
     return ok(results([binding()]));
   };
   const { timers, pending } = createFakeClock(0);
-  const rows = await select(tariffQuery(351, 2026), { version: '0.1.0', fetchImpl, timers });
+  const rows = await select(tariffQuery(351, 2026), { version: pkg.version, fetchImpl, timers });
   assert.equal(rows.length, 1);
   assert.equal(pending.size, 0, 'the timeout cleared once answered');
   assert.equal(seen.url, 'https://lindas.admin.ch/query');
@@ -50,7 +53,7 @@ test('a request: POST form, our User-Agent, SPARQL JSON asked, no redirect follo
   assert.equal(seen.init.headers['content-type'], 'application/x-www-form-urlencoded');
   assert.equal(
     seen.init.headers['user-agent'],
-    'gladys-elcom/0.1.0 (+https://github.com/LM1LC3N7/gladys-elcom)',
+    `gladys-elcom/${pkg.version} (+https://github.com/LM1LC3N7/gladys-elcom)`,
   );
   const query = new URLSearchParams(seen.init.body).get('query');
   assert.match(query, /municipality\/351> ;/);

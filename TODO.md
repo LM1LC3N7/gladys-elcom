@@ -55,3 +55,4 @@
 - When ElCom publishes HT/NT prices or windows, a template with time windows.
 - Reprice the half hours already priced after a correction, if the core gets a path for delegated contracts.
 - Follow municipality mergers (the old number for the years before).
+- 2026-12-08 — Logo: forbidden; the only logo on https://www.elcom.admin.ch is the Swiss federal coat of arms with the Confederation name (not an ElCom logo), and https://www.admin.ch/gov/de/start/rechtliches.html (applies to elcom.admin.ch per its imprint) requires the prior written consent of the rights holders for the reproduction of any element; holder: the Eidgenössische Elektrizitätskommission ElCom ('© ElCom', imprint).

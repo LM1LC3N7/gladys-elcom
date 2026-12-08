@@ -98,3 +98,5 @@ September, the price from 1 January is shown too once read.
 Source: Federal Electricity Commission ElCom, electricity tariffs per grid operator and municipality, served by
 LINDAS (`lindas.admin.ch`), terms of use "Open use". See also the official site
 [strompreis.elcom.admin.ch](https://www.strompreis.elcom.admin.ch/).
+
+ElCom and its logo are trademarks of the Eidgenössische Elektrizitätskommission ElCom. This integration is unofficial and is not affiliated with, endorsed or sponsored by the Eidgenössische Elektrizitätskommission ElCom.

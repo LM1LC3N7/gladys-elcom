@@ -103,3 +103,5 @@ celui de l'année ; dès septembre, le prix au 1er janvier s'affiche aussi une f
 Source : Commission fédérale de l'électricité ElCom, tarifs d'électricité par gestionnaire de réseau et par
 commune, servis par LINDAS (`lindas.admin.ch`), conditions d'utilisation « Open use ». Voir aussi le site officiel
 [strompreis.elcom.admin.ch](https://www.strompreis.elcom.admin.ch/).
+
+ElCom et son logo sont des marques d'Eidgenössische Elektrizitätskommission ElCom. Cette intégration est non officielle, sans lien avec Eidgenössische Elektrizitätskommission ElCom ni approuvée par Eidgenössische Elektrizitätskommission ElCom.

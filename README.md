@@ -28,3 +28,5 @@ npm run cover            # regenerate cover.png
 ```
 
 Licence: Apache-2.0 (see `LICENSE`); third-party notices in `THIRD_PARTY_NOTICES.md`.
+
+ElCom and its logo are trademarks of the Eidgenössische Elektrizitätskommission ElCom. This integration is unofficial and is not affiliated with, endorsed or sponsored by the Eidgenössische Elektrizitätskommission ElCom.

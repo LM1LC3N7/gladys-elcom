@@ -38,3 +38,5 @@ Electricity tariffs per grid operator and municipality: **Federal Electricity Co
 data through LINDAS (`lindas.admin.ch`, Swiss Federal Archives), terms of use **Open use**
 (`https://ld.admin.ch/vocabulary/TermsOfUse/Open-Use`). Credited in the documentation as "Source: ElCom". This
 integration is not affiliated with ElCom nor with the Swiss federal administration.
+
+ElCom and its logo are trademarks of the Eidgenössische Elektrizitätskommission ElCom. This integration is unofficial and is not affiliated with, endorsed or sponsored by the Eidgenössische Elektrizitätskommission ElCom.
